@@ -46,6 +46,12 @@ def check(installed=None):
             destination = installed / side
             expected = {p.relative_to(SOURCE) for p in SOURCE.rglob("*") if p.is_file()}
             actual = {p.relative_to(destination) for p in destination.rglob("*") if p.is_file()}
+            # Git dependency installs inherit the package license into each skill.
+            for skill in skills:
+                license_path = skill.parent.relative_to(SOURCE) / "LICENSE"
+                if license_path in actual and license_path not in expected:
+                    if (destination / license_path).read_bytes() == (ROOT / "LICENSE").read_bytes():
+                        expected.add(license_path)
             if actual != expected:
                 errors.append(f"{side}: missing={sorted(expected - actual)}, extra={sorted(actual - expected)}")
             for relative in sorted(expected & actual):
