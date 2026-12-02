@@ -1,0 +1,9 @@
+.agents/
+.claude/
+.codex/
+apm_modules/
+apm.lock.yaml
+.apm-local/
+__pycache__/
+*.py[cod]
+.venv/
