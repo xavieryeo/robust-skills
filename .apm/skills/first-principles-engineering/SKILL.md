@@ -32,7 +32,7 @@ Apply when adding or reviewing abstractions, configuration, dependencies, comple
 
 - Allocation: trace ptmx, grant/unlock, peer opening, flags, failure and cleanup.
 - Adoption: distinguish endpoint validation from identity, provenance and exclusive ownership.
-- Conformance: derive the oracle from a contract rather than strict-pty or majority output of competitors.
+- Conformance: derive the oracle from an independent contract rather than an implementation under test or majority output of competitors.
 
 ## Verification
 

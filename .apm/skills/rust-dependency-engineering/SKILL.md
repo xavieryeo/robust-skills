@@ -1,13 +1,13 @@
 ---
 name: rust-dependency-engineering
-description: "Use when adding, upgrading, removing or auditing a crate: Cargo features, MSRV, lockfiles, advisories and supply chain, build scripts and release compatibility. Read the release notes before upgrading, and load historical-failure-analysis too if they show kernel-facing, unsafe or security changes. Whether a substantial dependency outside the approved scope in AGENTS.md is worth having at all: engineering-perspective-review."
+description: "Use when adding, upgrading, removing or auditing a crate: Cargo features, MSRV, lockfiles, advisories and supply chain, build scripts and release compatibility. Read the release notes before upgrading, and load historical-failure-analysis too if they show kernel-facing, unsafe or security changes. Whether a substantial dependency outside the approved project scope is worth having at all: engineering-perspective-review."
 ---
 
 # Rust dependency engineering
 
 ## Scope
 
-Owns vetting and managing crates: features, versions, MSRV, lockfiles, advisories, release notes and build scripts. Release notes that show kernel-facing, unsafe or security changes also bring in historical-failure-analysis. Whether a substantial dependency outside the approved scope in AGENTS.md is worth it at all is engineering-perspective-review.
+Owns vetting and managing crates: features, versions, MSRV, lockfiles, advisories, release notes and build scripts. Release notes that show kernel-facing, unsafe or security changes also bring in historical-failure-analysis. Whether a substantial dependency outside the approved scope in the consuming project's instructions is worth it at all is engineering-perspective-review.
 
 ## Method
 

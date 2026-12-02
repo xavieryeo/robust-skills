@@ -14,8 +14,8 @@ Understand the actual authority and enforcement mechanisms under which PTY opera
 1. Identify actor, resource, namespace, kernel/ABI, credential sets, existing descriptors and requested guarantee. Establish which controls are active and who configured them.
 2. Determine whether each control mediates acquisition, subsequent use, transfer, execution or a particular ioctl. Check inheritance, privilege transitions, scope, enforcement state, exceptions and interactions. Do not infer a guarantee from a product name.
 3. Read relevant versioned primary documentation and historical security findings. Identify the exact failed operation and distinguish confirmed denial from unsupported behavior; errno alone may not explain the cause.
-4. Keep strict-pty a library: do not silently install filters, modify LSM profiles, drop credentials, change namespace membership, relax policy or claim to sandbox a caller. Expose explicit failure for unmet strict guarantees; preserve meaningful errors.
-5. In pty-conformance, create isolated, bounded security profiles only where useful. Establish expected allowed and denied behavior independently; verify enforcement is actually active. Report unsupported/skip/harness failure distinctly. Do not silently privilege tests or disable host protections.
+4. Respect the component's documented authority: do not silently install filters, modify LSM profiles, drop credentials, change namespace membership or relax policy. Any intended security-state changes require an explicit contract and authorization; do not claim sandbox guarantees without establishing them. Expose explicit failure for unmet requested guarantees; preserve meaningful errors.
+5. For conformance tests, create isolated, bounded security profiles only where useful. Establish expected allowed and denied behavior independently; verify enforcement is actually active. Report unsupported/skip/harness failure distinctly. Do not silently privilege tests or disable host protections.
 
 ## Verification
 
@@ -58,5 +58,5 @@ Distinguish character-device acquisition, DAC/LSM checks, ioctl-specific checks,
 Sources: https://docs.kernel.org/admin-guide/cgroup-v2.html ; https://man7.org/linux/man-pages/man2/getrlimit.2.html ; https://man7.org/linux/man-pages/man2/ioctl.2.html
 
 ### Privilege transitions and delegation
-no_new_privs restricts privilege gains via exec; it does not drop existing authority. Evaluate setuid, file capabilities, securebits and execution transitions together. SCM_RIGHTS transfers a reference to an open file description, not proof of authorization, origin or exclusivity. Authenticate the IPC peer at an application boundary and validate received descriptors separately. Avoid process-wide changes in strict-pty.
+no_new_privs restricts privilege gains via exec; it does not drop existing authority. Evaluate setuid, file capabilities, securebits and execution transitions together. SCM_RIGHTS transfers a reference to an open file description, not proof of authorization, origin or exclusivity. Authenticate the IPC peer at an application boundary and validate received descriptors separately. Process-wide changes need explicit ownership and a contract covering their effects on other components and threads.
 Sources: https://docs.kernel.org/userspace-api/no_new_privs.html ; https://man7.org/linux/man-pages/man7/unix.7.html ; https://man7.org/linux/man-pages/man7/capabilities.7.html

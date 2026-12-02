@@ -14,8 +14,8 @@ Reason about composed security boundaries and console transport, not administer 
 1. Identify the concrete consumer and topology: native process, namespace/container, alternative syscall runtime or virtual machine. Map host/guest kernel, device instances, descriptor holders, controlling terminal, process lifecycle and transport.
 2. Determine the actual policy, runtime/kernel versions and expected terminal operations. Check whether a master is transferred through a local console socket, forwarded as bytes or attached through a virtual device. Do not confuse same-kernel FD delegation with cross-VM transport.
 3. Read runtime documentation and relevant issue/fix history. Prefer a small native/namespace fixture before adopting container or VM infrastructure. Use only authorized disposable environments and bounded resources.
-4. Keep strict-pty free of sandbox orchestration and environment-specific management unless an approved requirement demands a minimal interface. Do not change caller security policy or emulate an unsupported operation silently.
-5. For pty-conformance, define a profile with prerequisites, expected allowed/denied operations, independent oracle and teardown. Record the configuration, distinguish unsupported from failure, and compare equivalent claims only. Escalate to perspective review before expanding the environment matrix.
+4. Separate PTY interoperability from sandbox orchestration and environment-specific management. Add management interfaces only where the consuming project's approved scope requires them. Do not change caller security policy or emulate an unsupported operation silently.
+5. For conformance tests, define a profile with prerequisites, expected allowed/denied operations, independent oracle and teardown. Record the configuration, distinguish unsupported from failure, and compare equivalent claims only. Escalate to perspective review before expanding the environment matrix.
 
 ## Verification
 
@@ -30,11 +30,11 @@ Bubblewrap composes Linux namespaces and other primitives according to caller ar
 Source: https://github.com/containers/bubblewrap
 
 ### nono
-Inspect the actual version's backend, supported OS mechanisms, inherited resources, policy and CLI/API contracts. Treat it as a test environment, not a strict-pty dependency. Verify restrictions through independent fixtures and check allowed versus denied PTY operations. Do not assume backend guarantees transfer across platforms.
+Inspect the actual version's backend, supported OS mechanisms, inherited resources, policy and CLI/API contracts. Using it as a test environment does not by itself justify adding a runtime dependency. Verify restrictions through independent fixtures and check allowed versus denied PTY operations. Do not assume backend guarantees transfer across platforms.
 Source: https://github.com/nolabs-ai/nono (formerly always-further/nono)
 
 ### OCI runtimes
-Distinguish runtime spec, manager and low-level runtime. Examine terminal setup, devpts mounts, console sockets, SCM_RIGHTS, process/session and lifecycle ownership. The master may be received by a host process while the slave is used in another namespace. Keep authentication, process supervision and policy outside strict-pty.
+Distinguish runtime spec, manager and low-level runtime. Examine terminal setup, devpts mounts, console sockets, SCM_RIGHTS, process/session and lifecycle ownership. The master may be received by a host process while the slave is used in another namespace. Identify which component owns authentication, process supervision and policy; do not assume PTY transport provides them.
 Sources: https://github.com/opencontainers/runtime-spec ; https://github.com/opencontainers/runc/blob/main/docs/terminals.md ; https://github.com/youki-dev/youki
 
 ### Podman and rootless containers
@@ -50,7 +50,7 @@ A userspace kernel/runtime may expose different syscall coverage and behavior fr
 Source: https://gvisor.dev/docs/
 
 ### Firecracker
-A microVM has a guest kernel and a host-side VMM boundary. Guest descriptors cannot simply be passed as host SCM_RIGHTS descriptors across that boundary. Distinguish guest PTYs, virtual console/transport and VMM API; review host jailer, seccomp and resource assumptions. Use a preconfigured disposable guest only if a concrete consumer requires it; no VMM backend in strict-pty.
+A microVM has a guest kernel and a host-side VMM boundary. Guest descriptors cannot simply be passed as host SCM_RIGHTS descriptors across that boundary. Distinguish guest PTYs, virtual console/transport and VMM API; review host jailer, seccomp and resource assumptions. Use a preconfigured disposable guest only if a concrete consumer requires it. Building a VMM backend requires a separate approved product requirement.
 Source: https://github.com/firecracker-microvm/firecracker/tree/main/docs
 
 ### KVM and QEMU
@@ -58,5 +58,5 @@ Distinguish guest OS, virtual device/console transport, host process and KVM int
 Sources: https://docs.kernel.org/virt/kvm/ ; https://www.qemu.org/docs/master/
 
 ### Native and service confinement
-Understand unshare/setns and systemd service sandboxing in terms of actual namespace, capability, device and syscall policy. Inspect effective service configuration, not a directive name alone. Use isolated test units/helpers only on authorized infrastructure. The core library must not modify service or host security configuration.
+Understand unshare/setns and systemd service sandboxing in terms of actual namespace, capability, device and syscall policy. Inspect effective service configuration, not a directive name alone. Use isolated test units/helpers only on authorized infrastructure. Interoperability tests must not modify service or host security configuration merely to obtain passing results.
 Sources: https://man7.org/linux/man-pages/man2/unshare.2.html ; https://man7.org/linux/man-pages/man2/setns.2.html ; https://www.freedesktop.org/software/systemd/man/<version>/systemd.exec.html

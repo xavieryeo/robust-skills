@@ -17,7 +17,7 @@ What the library itself reports is systems-observability.
 2. Prefer /proc and a small strace fixture before perf, ftrace or eBPF. Check tool/kernel versions, permissions, filtering, target identity and resource limits. Do not silently relax security controls or attach to unrelated processes.
 3. Capture bounded synthetic workloads, only relevant events, and safe metadata. Correlate FD lifecycle and error returns; never treat descriptor numbers as permanent identities. Avoid capturing terminal contents or secrets.
 4. Interpret timing, signals, privilege transitions, lost events, sampling, incomplete coverage and trace-induced races. A single successful syscall or missing trace event is not proof of an invariant.
-5. Cross-validate with independent behavioral tests and untraced execution. Use tracing as optional diagnostic evidence in pty-conformance; do not require a specific syscall sequence unless a documented guarantee actually requires it. Keep tracing dependencies out of strict-pty.
+5. Cross-validate with independent behavioral tests and untraced execution. Use tracing as optional diagnostic evidence in conformance testing; do not require a specific syscall sequence unless a documented guarantee actually requires it. Keep diagnostic tooling separate from runtime dependencies unless an explicit product requirement needs it.
 
 ## Verification
 
@@ -64,4 +64,4 @@ Use GDB/LLDB for controlled stack/state inspection, ltrace for applicable dynami
 Sources: https://sourceware.org/gdb/documentation/ ; https://lldb.llvm.org/ ; https://rr-project.org/
 
 ### Tracing pitfalls
-A trace is a scoped observation, not an ABI guarantee or proof of absence. Account for altered scheduling, signal behavior, FD/PID reuse, missing events, kernel/config changes, decoding mistakes and trace overhead. Capture synthetic data only. Cross-check with behavioral tests, source and untraced runs. Keep tracing optional in the harness and out of the core crate.
+A trace is a scoped observation, not an ABI guarantee or proof of absence. Account for altered scheduling, signal behavior, FD/PID reuse, missing events, kernel/config changes, decoding mistakes and trace overhead. Capture synthetic data only. Cross-check with behavioral tests, source and untraced runs. Keep diagnostic tracing optional in the harness; product instrumentation requirements belong to systems-observability and the consuming project's scope.

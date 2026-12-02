@@ -5,7 +5,7 @@ description: "Select the relevant robust-skills engineering skills for a task. U
 
 # Skill index and routing
 
-This package provides 23 specialist skills plus this routing index. The consuming project's `AGENTS.md` defines its scope and always-applicable policy. Select the relevant specialist skills below; do not load the whole collection for every task. Edit the package sources and release a new version to update consumers.
+This package provides 23 specialist skills plus this routing index. The consuming project's instructions define its scope and always-applicable policy, using the format supported by its assistant. Select the relevant specialist skills below; do not load the whole collection for every task. Edit the package sources and release a new version to update consumers.
 
 Every skill has the same layout: Scope (what it owns and what it hands off), Method, optional topic sections, Verification, and optional notes. Its description says when to load it and when not to.
 
@@ -46,7 +46,7 @@ When a task touches several skills, the owner decides and the others contribute.
 | Adopting a descriptor | pty-resource-ownership (validation checks, LINUX-007) | systems-security-engineering (who may send it), rust-soundness (unsafe conversion) |
 | Memory allocation | [systems-performance-engineering](../systems-performance-engineering/SKILL.md) | Not PTY allocation |
 | Public API | rust-idiomatic-engineering (types, signatures, error type structure) | software-architecture (modules, crates, features), first-principles-engineering (designing it) |
-| Adding a dependency | rust-dependency-engineering (vetting) | engineering-perspective-review (whether a substantial one outside the approved scope in AGENTS.md is worth it) |
+| Adding a dependency | rust-dependency-engineering (vetting) | engineering-perspective-review (whether a substantial one outside the approved project scope is worth it) |
 | Upgrading a dependency | rust-dependency-engineering (reads the release notes first) | historical-failure-analysis (when they show kernel-facing, unsafe or security changes) |
 | Namespaces | linux-kernel-semantics (semantics) | linux-security-enforcement (privilege), linux-isolation-interoperability (sandboxes, containers) |
 | Descriptor passing | pty-resource-ownership (mechanics) | systems-security-engineering (authority), linux-security-enforcement (policy), rust-soundness (unsafe conversion) |
@@ -104,6 +104,6 @@ Skills guide agents; they do not enforce behavior. Evaluate them two ways, and c
 | [systems-reliability-engineering](../systems-reliability-engineering/SKILL.md) | When setup fails after the master is opened but before configuration completes, release the master and preserve the primary error. |
 | [systems-security-engineering](../systems-security-engineering/SKILL.md) | Faced with a generic hardening checklist, first name assets, adversaries and trust boundaries, and drop controls with no threat. |
 
-Routing, 2026-12-01 (three runs per description set, descriptions only), original → first rewrite → second → current descriptions: recall against the Examples 71% → 70% → 85% → 89%; first held-out set (H1–H10, used to diagnose the first rewrite) 100% → 93% → 100% → 100%; second held-out set (N1–N10, written before any of its runs) 100% for every rewrite; skills loaded per task 3.4 → 2.8 → 3.5 → 3.7; run-to-run agreement about 0.9 throughout. The current descriptions deliberately lean toward first-principles-engineering and pty-conformance-testing on implementation tasks: 11 of the 12 picks outside the held-out keys are first-principles-engineering, and the keys were written before that preference was set. The behavior tasks have not been run yet.
+Historical routing evaluation, 2026-12-01 (three runs per description set, descriptions only), original → first rewrite → second → final evaluated descriptions: recall against the Examples 71% → 70% → 85% → 89%; first held-out set (H1–H10, used to diagnose the first rewrite) 100% → 93% → 100% → 100%; second held-out set (N1–N10, written before any of its runs) 100% for every rewrite; skills loaded per task 3.4 → 2.8 → 3.5 → 3.7; run-to-run agreement about 0.9 throughout. The final evaluated descriptions deliberately leaned toward first-principles-engineering and pty-conformance-testing on implementation tasks: 11 of the 12 picks outside the held-out keys were first-principles-engineering, and the keys were written before that preference was set. These results predate the generalized descriptions in v0.1.1; routing and behavior evaluations have not been run for that revision.
 
 Format references: https://developers.openai.com/blog/skills-agents-sdk and https://agentskills.io/specification.

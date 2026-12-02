@@ -1,6 +1,6 @@
 ---
 name: engineering-perspective-review
-description: "Use at major milestones, before taking on a substantial dependency, abstraction or scope expansion that the approved scope in AGENTS.md does not already cover, when an investigation runs long or returns diminish, and when deciding whether to build, reuse, defer or stop. Weighs necessity, proportionality and opportunity cost. Not for choosing how to build approved work (first-principles-engineering)."
+description: "Use at major milestones, before taking on a substantial dependency, abstraction or scope expansion that the approved project scope does not already cover, when an investigation runs long or returns diminish, and when deciding whether to build, reuse, defer or stop. Weighs necessity, proportionality and opportunity cost. Not for choosing how to build approved work (first-principles-engineering)."
 ---
 
 # Engineering perspective review
@@ -9,7 +9,7 @@ description: "Use at major milestones, before taking on a substantial dependency
 
 Prevent technically competent engineering from becoming strategically unnecessary engineering. Review ecosystem, product, architecture, feature and implementation, not only the current approach.
 
-How to build work that is already justified belongs to first-principles-engineering. Work inside the approved scope in AGENTS.md needs this review only when it grows beyond that scope.
+How to build work that is already justified belongs to first-principles-engineering. Work inside the approved scope in the consuming project's instructions needs this review only when it grows beyond that scope.
 
 ## Method
 
@@ -23,7 +23,7 @@ How to build work that is already justified belongs to first-principles-engineer
 
 Never weaken required correctness or security merely to reduce effort. Distinguish essential and accidental complexity. Do not silently change approved requirements, abandon difficult necessary work or remove public functionality without authorization. Keep reviews proportional; no ceremony for trivial changes.
 
-For strict-pty, ask whether a capability belongs in a PTY library and provides value beyond existing crates; prefer upstream improvements when adequate. For pty-conformance, verify meaningful independent contracts instead of prescribing a preferred implementation.
+For libraries, ask whether a capability belongs in the documented scope and provides value beyond existing dependencies; prefer upstream improvements when adequate. For conformance suites, verify meaningful independent contracts instead of prescribing a preferred implementation.
 
 ## Verification
 

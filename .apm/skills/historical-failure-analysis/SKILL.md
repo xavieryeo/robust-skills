@@ -20,6 +20,6 @@ Owns researching prior defects, for changes and for reviews, and maintaining kno
 
 ## Verification
 
-Cite relevant evidence in the PR; if no relevant incident is found, describe the bounded search and gaps. Distinguish prevention tests from actual defect reproduction. Link implemented regression tests when available. A historical defect elsewhere is not automatically a defect in strict-pty.
+Cite relevant evidence in the PR; if no relevant incident is found, describe the bounded search and gaps. Distinguish prevention tests from actual defect reproduction. Link implemented regression tests when available. A historical defect elsewhere is not automatically a defect in the project under review.
 
 For Linux confinement and tracing changes, consult [security history](knowledge/linux-security.md), original LSM/runtime documentation, advisory records and applicable fixing commits; distinguish configuration defects, kernel bugs and library bugs.

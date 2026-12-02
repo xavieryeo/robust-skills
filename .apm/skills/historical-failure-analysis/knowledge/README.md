@@ -1,6 +1,6 @@
 # Historical engineering knowledge
 
-A starting corpus shared by strict-pty and pty-conformance, not an exhaustive advisory survey or proof that either project has a vulnerability. Proposed tests are not implemented or run.
+A starting corpus for Rust, Linux and PTY engineering, not an exhaustive advisory survey or proof that a consuming project has a vulnerability. Proposed tests are not implemented or run.
 
 | Domain | File |
 |---|---|

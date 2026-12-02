@@ -1,5 +1,5 @@
 name: robust-skills
-version: 0.1.0
+version: 0.1.1
 description: Engineering skills and reference knowledge for Rust, Linux, PTY correctness, security, and independent verification.
 author: xavieryeo
 license: MIT

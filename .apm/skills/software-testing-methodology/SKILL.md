@@ -1,6 +1,6 @@
 ---
 name: software-testing-methodology
-description: "Use when deciding what, when and how to test: test strategy, acceptance criteria, risk-based coverage, TDD/ATDD, oracle and fixture design, test effectiveness, nondeterministic or flaky tests, and whether testing is sufficient. Writing PTY contract tests: pty-conformance-testing; generated tests: rust-fuzzing-engineering; the pty-conformance suite's own strategy: load both this skill and pty-conformance-testing."
+description: "Use when deciding what, when and how to test: test strategy, acceptance criteria, risk-based coverage, TDD/ATDD, oracle and fixture design, test effectiveness, nondeterministic or flaky tests, and whether testing is sufficient. Writing PTY contract tests: pty-conformance-testing; generated tests: rust-fuzzing-engineering; a PTY conformance suite's own strategy: load both this skill and pty-conformance-testing."
 ---
 
 # Software testing methodology
@@ -9,7 +9,7 @@ description: "Use when deciding what, when and how to test: test strategy, accep
 
 Determine what, why, when and how to test. Coordinate domain conformance, fuzzing, tracing and performance skills without duplicating their specialist instructions.
 
-pty-conformance-testing owns PTY-specific contracts, profiles, adapters and result categories; rust-fuzzing-engineering owns generated testing methods and tools. The methodology skill selects and evaluates them; the conformance suite's own strategy is planned together with pty-conformance-testing. Do not use strict-pty as the oracle for competing libraries.
+pty-conformance-testing owns PTY-specific contracts, profiles, adapters and result categories; rust-fuzzing-engineering owns generated testing methods and tools. The methodology skill selects and evaluates them; a PTY conformance suite's own strategy is planned together with pty-conformance-testing. Do not use an implementation under test as the oracle for competing libraries.
 
 ## Method
 
@@ -34,7 +34,7 @@ Use specification and risk-based testing as the default. Apply TDD/ATDD when exp
 Use equivalence partitions (master/slave/socket/file), boundary values (buffer lengths, dimensions, limits), decision tables (policy × availability × permission), state transitions, pairwise combinations, error guessing from prior failures, property and metamorphic tests, differential testing, fault injection and regression tests. Verify assumptions for metamorphic byte-stream checks (e.g. raw mode, no flush, equivalent inputs). Pairwise coverage does not replace known high-risk interactions. Choose the smallest adequate set.
 
 ### Test oracle design
-Define source, scope and expected observable result before implementation. Prefer applicable specifications, documented ABI, independent reference fixtures and invariants. Models and differential comparisons are evidence, not universal truth. Competing implementations may share a bug. Characterize undocumented behavior separately; do not require strict-pty semantics of another library unless it claims them. Check that the reference fixture and adapter do not silently transform the result.
+Define source, scope and expected observable result before implementation. Prefer applicable specifications, documented ABI, independent reference fixtures and invariants. Models and differential comparisons are evidence, not universal truth. Competing implementations may share a bug. Characterize undocumented behavior separately; do not require one library's implementation-specific semantics of another library unless it claims them. Check that the reference fixture and adapter do not silently transform the result.
 
 ### Coverage methodology
 Track requirements, security/correctness invariants, failure paths, state transitions, concurrency interleavings, relevant historical defects and supported environments. Line/branch coverage can reveal missed paths but does not prove test quality. Mutation testing can assess detection of meaningful defects. No arbitrary universal coverage threshold; record critical untested obligations and rationale.
