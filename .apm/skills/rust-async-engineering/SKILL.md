@@ -15,7 +15,7 @@ Owns the optional async adapters and their reactor contract. The core's I/O rule
 - Read pinned reactor contracts and advisories. Register a stable owned descriptor in nonblocking mode; account for aliases and ensure deregistration precedes release/handover. Do not register externally mutable FD identity without justified I/O safety.
 - Readiness is a hint. Follow documented try_io/guard semantics, clearing readiness on actual WouldBlock as required. Avoid spinning on EIO/HUP and specify reopen policy.
 - Specify cancellation at each await: bytes accepted, partial progress, buffering, ownership and cleanup. Canceling a future does not undo syscalls; never retry a canceled write_all as though nothing was written.
-- Bound queues/tasks; avoid blocking runtime workers. Do not introduce unsafe Pin manipulation for ergonomics. Do not silently change shared O_NONBLOCK.
+- Bound queues/tasks; avoid blocking runtime workers. Dropping an adapter must not block, call block_on or require a running runtime. Do not introduce unsafe Pin manipulation for ergonomics. Do not silently change shared O_NONBLOCK.
 
 ## Verification
 

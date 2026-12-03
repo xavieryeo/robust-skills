@@ -19,4 +19,4 @@ Owns generated and dynamic testing tools and their harnesses. Which tests to wri
 
 ## Verification
 
-Ensure the oracle catches an intentional defect and the harness itself is bounded and leak-free. Report duration/iterations, scope, crash classification and untested paths. No claims of exhaustive fuzzing or absence of vulnerabilities.
+Ensure the oracle catches an intentional defect and the harness itself is bounded and leak-free. Check coverage (for example cargo fuzz coverage) to confirm the harness reaches the target logic instead of stopping at input validation; keep the corpus with the minimized failure and seed. Report duration/iterations, scope, crash classification and untested paths. No claims of exhaustive fuzzing or absence of vulnerabilities.

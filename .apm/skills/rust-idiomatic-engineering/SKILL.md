@@ -16,6 +16,7 @@ Owns Rust code shape: types, ownership in signatures, error type structure, trai
 - Prefer concrete types and standard traits where semantics match; avoid generic/lifetime complexity and needless cloning/interior mutability.
 - Return useful errors retaining errno or error source. No unwrap/expect for ordinary resource, environment or input failures in library code. Drop must not panic or conceal the primary error.
 - Document ownership, side effects, errors, blocking, cancellation, platform and thread-safety promises. Consider SemVer and MSRV for public API changes.
+- Treat public items as long-term commitments. Mark public error enums and options structs `#[non_exhaustive]` so new errno classifications or settings are additive. Wrap rustix, libc and Tokio types instead of exposing them, unless their major versions are accepted as this crate's. Assert the intended Send, Sync and Unpin of public types at compile time, because auto traits follow private fields.
 
 ## Verification
 

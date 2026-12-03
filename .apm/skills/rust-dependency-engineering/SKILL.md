@@ -19,4 +19,4 @@ Owns vetting and managing crates: features, versions, MSRV, lockfiles, advisorie
 
 ## Verification
 
-Use cargo metadata/tree and relevant feature/MSRV/target builds once available. Run RustSec/cargo audit or equivalent where available; consider cargo deny for specific policy needs. Report new transitive dependencies, rationale, tools unavailable and unrun checks.
+Use cargo metadata/tree and relevant feature/MSRV/target builds once available. Check feature combinations with cargo hack (--each-feature or --feature-powerset) and declared lower bounds with a minimal-versions build. Run RustSec/cargo audit or equivalent where available; consider cargo deny for specific policy needs. Report new transitive dependencies, rationale, tools unavailable and unrun checks.

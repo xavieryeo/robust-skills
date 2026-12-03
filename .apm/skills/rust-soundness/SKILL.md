@@ -16,8 +16,8 @@ Owns every unsafe operation and the safe APIs built on it. Ordinary ownership an
 3. Distinguish requested length, initialized bytes, return length, truncation and errors for syscall buffers. Check conversions before exposing bytes.
 4. RawFd is not ownership. Construct OwnedFd only on legitimate ownership transfer; BorrowedFd must not outlive owner. Never create two owners of one descriptor number.
 5. Treat Pin, Send/Sync, panic/unwind and partial initialization as proof obligations. Do not use tests as justification for an unsafe trait implementation.
-6. Minimize unsafe scope. Add precise SAFETY comments, document caller obligations and review every safe entry point. Reject an unsafe operation with unresolved preconditions.
+6. Minimize unsafe scope and keep each invariant behind the narrowest module privacy boundary that can enforce it, exposing only safe APIs. Add precise SAFETY comments and `# Safety` sections; propose clippy::undocumented_unsafe_blocks and clippy::missing_safety_doc without overriding lint levels the repository sets. Document caller obligations and review every safe entry point. Reject an unsafe operation with unresolved preconditions.
 
 ## Verification
 
-Read Rust Reference, Nomicon, std I/O safety and [Rust pitfalls](../historical-failure-analysis/knowledge/rust.md). Use Miri for supported userspace logic, sanitizers where appropriate and real kernel tests for OS interactions. A passing run is not proof of soundness.
+Read Rust Reference, Nomicon, std I/O safety and [Rust pitfalls](../historical-failure-analysis/knowledge/rust.md). Use Miri for supported userspace logic, sanitizers where appropriate and real kernel tests for OS interactions. Test safe entry points as an adversarial caller: an AsFd implementation that returns a different descriptor on each call, a callback or trait implementation that panics midway, zero-length and boundary buffers. Report when Miri was unavailable instead of skipping it silently. A passing run is not proof of soundness.
